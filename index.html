@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Buddy — Kode Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ============================= TOKENS ============================= */
+:root{
+  --electric-blue:#0984E3;
+  --cyan-neon:#00CEC9;
+  --night-black:#1E272E;
+  --cloud-white:#F5F6FA;
+  --bg-deep:#12171C;
+  --bg-rail:#171F25;
+  --coral:#FF6B6B;
+  --ink:#0B0E11;
+  --line: rgba(245,246,250,0.09);
+  --line-soft: rgba(245,246,250,0.05);
+  --muted:#7C8A99;
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  background:var(--bg-deep);
+  color:var(--cloud-white);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+}
+button{ font-family:inherit; }
+::selection{ background:var(--electric-blue); color:var(--cloud-white); }
+:focus-visible{ outline:2px solid var(--cyan-neon); outline-offset:2px; }
+.hidden{ display:none !important; }
+a{ color:var(--cyan-neon); }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+}
+
+/* ============================= AUTH SCREEN ============================= */
+#authScreen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem 1.25rem;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(9,132,227,0.16), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(0,206,201,0.12), transparent 45%),
+    var(--bg-deep);
+  animation:fadeUp .5s ease both;
+}
+@keyframes fadeUp{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+.auth-card{
+  width:100%;
+  max-width:420px;
+  background:var(--night-black);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:2.25rem 2rem 1.75rem;
+  box-shadow:0 20px 60px rgba(0,0,0,0.45);
+}
+.brand-mark{
+  display:flex; align-items:baseline; gap:.5rem; margin-bottom:.35rem;
+}
+.brand-mark .idx{
+  font-family:var(--font-mono); font-size:.75rem; color:var(--cyan-neon);
+  border:1px solid var(--line); border-radius:4px; padding:.15rem .4rem;
+}
+.brand-mark h1{
+  font-family:var(--font-display); font-size:1.5rem; margin:0; letter-spacing:.2px;
+}
+.brand-mark h1 b{ color:var(--electric-blue); font-weight:700; }
+.brand-sub{ color:var(--muted); font-size:.85rem; margin:0 0 1.75rem; }
+
+.auth-tabs{ display:flex; gap:.4rem; margin-bottom:1.4rem; background:var(--bg-rail); padding:4px; border-radius:9px; }
+.auth-tab{
+  flex:1; background:transparent; border:none; color:var(--muted);
+  padding:.55rem 0; border-radius:6px; font-weight:600; font-size:.85rem;
+  cursor:pointer; transition:all .18s ease;
+}
+.auth-tab.active{ background:var(--electric-blue); color:#fff; }
+
+.field{ margin-bottom:1rem; }
+.field label{ display:block; font-size:.78rem; color:var(--muted); margin-bottom:.35rem; }
+.field input{
+  width:100%; padding:.7rem .8rem; border-radius:8px;
+  border:1px solid var(--line); background:var(--bg-rail); color:var(--cloud-white);
+  font-size:.92rem;
+}
+.field input:focus{ border-color:var(--electric-blue); }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  border:none; border-radius:8px; cursor:pointer; font-weight:600;
+  padding:.75rem 1rem; font-size:.9rem; transition:transform .12s ease, filter .12s ease;
+  width:100%;
+}
+.btn:hover{ filter:brightness(1.08); }
+.btn:active{ transform:scale(.98); }
+.btn-primary{ background:var(--electric-blue); color:#fff; }
+.btn-ghost{ background:transparent; color:var(--cyan-neon); border:1px solid var(--line); }
+.btn-danger{ background:transparent; color:var(--coral); border:1px solid var(--line); }
+.btn-sm{ width:auto; padding:.45rem .8rem; font-size:.8rem; }
+
+.divider{ display:flex; align-items:center; gap:.7rem; margin:1.1rem 0; color:var(--muted); font-size:.75rem; }
+.divider::before,.divider::after{ content:''; flex:1; height:1px; background:var(--line); }
+
+.auth-error{
+  background:rgba(255,107,107,0.1); border:1px solid rgba(255,107,107,0.35);
+  color:var(--coral); font-size:.82rem; padding:.6rem .75rem; border-radius:8px; margin-bottom:1rem;
+}
+
+.api-status{ display:flex; align-items:center; gap:.4rem; font-size:.72rem; color:var(--muted); margin-top:1.4rem; justify-content:center; font-family:var(--font-mono); }
+.dot{ width:7px; height:7px; border-radius:50%; background:var(--muted); }
+.dot.ok{ background:var(--cyan-neon); box-shadow:0 0 8px var(--cyan-neon); }
+.dot.bad{ background:var(--coral); }
+
+/* ============================= APP SHELL ============================= */
+#appScreen{ min-height:100vh; display:flex; flex-direction:column; }
+
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:.9rem 1.4rem; border-bottom:1px solid var(--line);
+  background:rgba(18,23,28,0.9); backdrop-filter:blur(6px);
+  position:sticky; top:0; z-index:10;
+}
+.topbar .brand{ display:flex; align-items:center; gap:.6rem; }
+.topbar .brand h1{ font-family:var(--font-display); font-size:1.15rem; margin:0; }
+.topbar .brand h1 b{ color:var(--electric-blue); }
+.topbar nav{ display:flex; gap:.4rem; }
+.nav-btn{
+  background:transparent; border:1px solid transparent; color:var(--muted);
+  padding:.45rem .9rem; border-radius:20px; font-size:.82rem; font-weight:600; cursor:pointer;
+}
+.nav-btn.active{ background:var(--bg-rail); border-color:var(--line); color:var(--cyan-neon); }
+.topbar .who{ display:flex; align-items:center; gap:.7rem; }
+.topbar .who span{ font-size:.82rem; color:var(--muted); }
+.topbar .who b{ color:var(--cloud-white); }
+
+.layout{ display:flex; flex:1; min-height:0; }
+
+/* -------- catalog rail (library card-catalog metaphor) -------- */
+.catalog-rail{
+  width:300px; flex-shrink:0; background:var(--bg-rail);
+  border-right:1px solid var(--line); padding:1.1rem .9rem 2rem;
+  overflow-y:auto;
+}
+.rail-heading{
+  font-family:var(--font-mono); font-size:.7rem; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--muted); margin:0 0 .8rem .3rem;
+}
+.drawer{ margin-bottom:.4rem; }
+.drawer-tab{
+  display:flex; align-items:center; gap:.55rem; width:100%; text-align:left;
+  background:var(--night-black); border:1px solid var(--line); color:var(--cloud-white);
+  padding:.65rem .7rem; border-radius:8px; cursor:pointer; font-size:.88rem; font-weight:600;
+}
+.drawer-tab:hover{ border-color:var(--electric-blue); }
+.drawer-tab .idx{ font-family:var(--font-mono); font-size:.68rem; color:var(--cyan-neon); }
+.drawer-tab .chev{ margin-left:auto; color:var(--muted); transition:transform .15s ease; font-size:.75rem; }
+.drawer.open > .drawer-tab .chev{ transform:rotate(90deg); }
+
+.drawer-body{
+  max-height:0; overflow:hidden; transition:max-height .25s ease;
+  padding-left:.9rem; border-left:1px dashed var(--line); margin:.25rem 0 .25rem .95rem;
+}
+.drawer.open > .drawer-body{ max-height:1200px; }
+
+.chapter-row{ margin:.35rem 0; }
+.chapter-tab{
+  display:flex; align-items:center; gap:.5rem; width:100%; text-align:left;
+  background:transparent; border:1px solid var(--line-soft); color:var(--cloud-white);
+  padding:.5rem .6rem; border-radius:7px; cursor:pointer; font-size:.82rem;
+}
+.chapter-tab:hover{ border-color:var(--cyan-neon); }
+.topic-list{ padding-left:.8rem; margin:.3rem 0 .3rem .5rem; border-left:1px dashed var(--line-soft); }
+.topic-item{
+  display:block; width:100%; text-align:left; background:transparent; border:none;
+  color:var(--muted); padding:.4rem .5rem; border-radius:6px; cursor:pointer; font-size:.8rem;
+}
+.topic-item:hover{ color:var(--cloud-white); background:var(--line-soft); }
+.topic-item.selected{ color:var(--electric-blue); font-weight:600; }
+
+.rail-msg{ color:var(--muted); font-size:.8rem; padding:.6rem .3rem; }
+
+/* -------- main panel -------- */
+.main-panel{ flex:1; overflow-y:auto; padding:2rem 2.2rem; }
+
+.empty-state{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; height:100%; min-height:60vh; color:var(--muted); gap:.6rem;
+}
+.empty-state .glyph{ font-family:var(--font-mono); font-size:2.2rem; color:var(--electric-blue); opacity:.6; }
+.empty-state h2{ font-family:var(--font-display); color:var(--cloud-white); font-size:1.3rem; margin:0; }
+.empty-state p{ max-width:360px; font-size:.88rem; margin:0; }
+
+/* -------- index card (the signature element) -------- */
+.card-stage{ max-width:680px; margin:0 auto; }
+.stage-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; }
+.stage-head h2{ font-family:var(--font-display); font-size:1.35rem; margin:0; }
+.stage-meta{ font-family:var(--font-mono); font-size:.78rem; color:var(--muted); }
+
+.index-card{
+  background:var(--cloud-white); color:var(--ink); border-radius:6px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.4);
+  position:relative; margin-bottom:1.3rem; animation:cardIn .35s ease both;
+}
+@keyframes cardIn{ from{opacity:0; transform:translateY(14px) scale(.98);} to{opacity:1; transform:translateY(0) scale(1);} }
+.index-card::before{
+  content:''; display:block; height:18px; border-radius:6px 6px 0 0;
+  background-image:radial-gradient(circle 4px, var(--bg-deep) 4px, transparent 4.6px);
+  background-size:26px 18px; background-repeat:repeat-x; background-position:13px center;
+}
+.index-card .card-body{ padding:.4rem 1.6rem 1.6rem; }
+.card-topline{ display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:.72rem; color:#6b7580; margin-bottom:.7rem; }
+.difficulty-pill{ padding:.15rem .5rem; border-radius:20px; font-weight:600; text-transform:uppercase; letter-spacing:.5px; font-size:.65rem; }
+.difficulty-pill.easy{ background:rgba(0,206,201,0.18); color:#00857f; }
+.difficulty-pill.medium{ background:rgba(9,132,227,0.16); color:#0b5c96; }
+.difficulty-pill.hard{ background:rgba(255,107,107,0.16); color:#c23b3b; }
+.q-text{ font-size:1.05rem; line-height:1.55; font-weight:600; margin:0 0 1rem; }
+
+.opt{
+  display:flex; align-items:flex-start; gap:.65rem; padding:.65rem .75rem; margin-bottom:.5rem;
+  border:1.5px solid rgba(30,39,46,0.14); border-radius:8px; cursor:pointer; font-size:.92rem;
+}
+.opt:hover{ border-color:var(--electric-blue); }
+.opt.picked{ border-color:var(--electric-blue); background:rgba(9,132,227,0.08); }
+.opt input{ margin-top:2px; accent-color:var(--electric-blue); }
+.opt.correct{ border-color:#00a89e; background:rgba(0,206,201,0.14); }
+.opt.wrong{ border-color:var(--coral); background:rgba(255,107,107,0.14); }
+
+.solution-box{
+  margin-top:.9rem; padding:.75rem .9rem; background:rgba(30,39,46,0.05);
+  border-left:3px solid var(--electric-blue); border-radius:4px; font-size:.85rem; color:#3a4550;
+}
+
+.stage-actions{ display:flex; gap:.7rem; justify-content:flex-end; margin-top:1rem; }
+.stage-actions .btn{ width:auto; }
+
+/* -------- results / stats -------- */
+.score-banner{
+  display:flex; align-items:center; gap:1.4rem; background:var(--night-black);
+  border:1px solid var(--line); border-radius:12px; padding:1.3rem 1.5rem; margin-bottom:1.5rem;
+}
+.score-big{ font-family:var(--font-mono); font-size:2.4rem; font-weight:600; color:var(--cyan-neon); }
+.score-label{ color:var(--muted); font-size:.82rem; }
+
+.stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-bottom:1.8rem; }
+.stat-tile{ background:var(--night-black); border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; }
+.stat-tile .v{ font-family:var(--font-mono); font-size:1.5rem; color:var(--electric-blue); }
+.stat-tile .l{ font-size:.75rem; color:var(--muted); margin-top:.2rem; }
+
+.record-row{
+  display:flex; justify-content:space-between; align-items:center; gap:1rem;
+  padding:.75rem .9rem; border:1px solid var(--line); border-radius:8px; margin-bottom:.5rem; background:var(--night-black);
+  font-size:.85rem;
+}
+.record-row .r-meta{ color:var(--muted); font-family:var(--font-mono); font-size:.72rem; }
+
+pre.raw{
+  background:var(--night-black); border:1px solid var(--line); border-radius:8px;
+  padding:.9rem; font-size:.72rem; color:var(--muted); overflow-x:auto; font-family:var(--font-mono);
+}
+
+footer.app-footer{
+  border-top:1px solid var(--line); padding:1rem 1.4rem; display:flex; justify-content:space-between;
+  color:var(--muted); font-size:.75rem; flex-wrap:wrap; gap:.5rem;
+}
+footer.app-footer a{ color:var(--muted); text-decoration:none; }
+footer.app-footer a:hover{ color:var(--cyan-neon); }
+
+@media (max-width:760px){
+  .layout{ flex-direction:column; }
+  .catalog-rail{ width:auto; border-right:none; border-bottom:1px solid var(--line); max-height:40vh; }
+  .main-panel{ padding:1.4rem 1.1rem; }
+  .topbar{ flex-wrap:wrap; gap:.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================= AUTH SCREEN ============================= -->
+<div id="authScreen">
+  <div class="auth-card">
+    <div class="brand-mark">
+      <span class="idx">DB · V1</span>
+      <h1>Study <b>Buddy</b></h1>
+    </div>
+    <p class="brand-sub">Kode Nexus question bank — sign in to pull a topic and start practicing.</p>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-mode="login" onclick="setAuthMode('login')">Log in</button>
+      <button class="auth-tab" data-mode="register" onclick="setAuthMode('register')">Register</button>
+    </div>
+
+    <div id="authError" class="auth-error hidden"></div>
+
+    <form id="loginForm" onsubmit="return false;">
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="loginBtn" onclick="handleLogin()">Log in</button>
+    </form>
+
+    <form id="registerForm" class="hidden" onsubmit="return false;">
+      <div class="field">
+        <label for="regName">Name</label>
+        <input id="regName" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="regPassword">Password</label>
+        <input id="regPassword" type="password" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="registerBtn" onclick="handleRegister()">Create account</button>
+    </form>
+
+    <div class="divider">or</div>
+    <button class="btn btn-ghost" onclick="handleDemoLogin()">Try the demo student account</button>
+
+    <div class="api-status">
+      <span class="dot" id="apiDot"></span>
+      <span id="apiStatusText">Checking API at localhost:3000…</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= APP SHELL ============================= -->
+<div id="appScreen" class="hidden">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Study <b>Buddy</b></h1>
+    </div>
+    <nav>
+      <button class="nav-btn active" id="navCatalog" onclick="showView('catalog')">Catalog</button>
+      <button class="nav-btn" id="navStats" onclick="showView('stats')">My stats</button>
+    </nav>
+    <div class="who">
+      <span>Signed in as <b id="whoName">—</b></span>
+      <button class="btn btn-danger btn-sm" onclick="logout()">Log out</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="catalog-rail">
+      <p class="rail-heading">Exam catalog</p>
+      <div id="drawerList"></div>
+    </aside>
+
+    <main class="main-panel" id="mainPanel">
+      <!-- filled dynamically -->
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <span>Study Buddy (Database V1) · Kode Nexus</span>
+    <span>
+      <a href="https://github.com/project-kode-nexus/Database-" target="_blank" rel="noopener">Backend repo</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:project.kode.nexus@gmail.com">project.kode.nexus@gmail.com</a>
+    </span>
+  </footer>
+</div>
+
+<script>
+/* =========================================================================
+   CONFIG
+   The backend isn't deployed yet, so this points at a local instance.
+   Change API_BASE once you deploy (see the repo README for the Railway/
+   Vercel URL).
+   ========================================================================= */
+const API_BASE = 'http://localhost:3000';
+
+/* The README documents endpoints but not exact field names on each record,
+   so every reader below is written defensively: it checks a few likely
+   key names before falling back. If your backend uses different field
+   names, adjust the *_KEYS arrays — everything funnels through pick(). */
+const NAME_KEYS = ['name','title'];
+const DESC_KEYS = ['description','summary','desc'];
+const ID_KEYS = ['id','_id'];
+const Q_TEXT_KEYS = ['question','question_text','text','title'];
+const OPT_KEYS = ['options','choices','answers'];
+const DIFF_KEYS = ['difficulty','level'];
+
+function pick(obj, keys, fallback){
+  if(!obj) return fallback;
+  for(const k of keys){ if(obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k]; }
+  return fallback;
+}
+function getId(obj, extra){
+  return pick(obj, extra ? [extra, ...ID_KEYS] : ID_KEYS, null);
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* =========================================================================
+   STATE
+   ========================================================================= */
+const state = {
+  token: null,
+  user: null,
+  exams: [],
+  openExamId: null,
+  chaptersByExam: {},   // examId -> chapters[]
+  openChapterKey: null, // `${examId}:${chapterId}`
+  topicsByChapter: {},  // `${examId}:${chapterId}` -> topics[]
+  currentExam: null,
+  currentChapter: null,
+  currentTopic: null,
+  questions: [],
+  answers: {},          // questionId -> selected option index
+  lastResult: null,
+  view: 'catalog'
+};
+
+/* =========================================================================
+   API LAYER
+   ========================================================================= */
+async function apiFetch(path, opts = {}){
+  const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+  if(state.token) headers['Authorization'] = `Bearer ${state.token}`;
+  let res;
+  try{
+    res = await fetch(`${API_BASE}${path}`, Object.assign({}, opts, { headers }));
+  }catch(err){
+    throw new Error(`Couldn't reach the API at ${API_BASE}. Make sure the server is running (node index.js).`);
+  }
+  let body = null;
+  try{ body = await res.json(); }catch(e){ /* no body */ }
+  if(!res.ok){
+    const msg = (body && (body.error || body.message)) || `Request failed (${res.status})`;
+    throw new Error(msg);
+  }
+  return body;
+}
+
+const api = {
+  register: (name,email,password) => apiFetch('/api/auth/register', { method:'POST', body: JSON.stringify({name,email,password}) }),
+  login: (email,password) => apiFetch('/api/auth/login', { method:'POST', body: JSON.stringify({email,password}) }),
+  me: () => apiFetch('/api/auth/me'),
+  exams: () => apiFetch('/api/exams'),
+  exam: (id) => apiFetch(`/api/exams/${id}`),
+  chapter: (examId, chapterId) => apiFetch(`/api/exams/${examId}/chapters/${chapterId}`),
+  questions: (params) => apiFetch(`/api/questions?${new URLSearchParams(params).toString()}`),
+  solution: (qId) => apiFetch(`/api/questions/${qId}/solution`),
+  submit: (payload) => apiFetch('/api/attempts/submit', { method:'POST', body: JSON.stringify(payload) }),
+  attempts: () => apiFetch('/api/attempts'),
+  attempt: (id) => apiFetch(`/api/attempts/${id}`),
+  stats: () => apiFetch('/api/attempts/stats/me')
+};
+
+/* =========================================================================
+   API HEALTH PING (shown on the auth screen)
+   ========================================================================= */
+(async function pingApi(){
+  const dot = document.getElementById('apiDot');
+  const text = document.getElementById('apiStatusText');
+  try{
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 3000);
+    await fetch(`${API_BASE}/api/exams`, { signal: ctrl.signal });
+    clearTimeout(t);
+    dot.classList.add('ok');
+    text.textContent = `Connected to ${API_BASE}`;
+  }catch(e){
+    dot.classList.add('bad');
+    text.textContent = `Can't reach ${API_BASE} — start the backend first`;
+  }
+})();
+
+/* =========================================================================
+   AUTH SCREEN LOGIC
+   ========================================================================= */
+function setAuthMode(mode){
+  document.querySelectorAll('.auth-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
+  document.getElementById('registerForm').classList.toggle('hidden', mode !== 'register');
+  hideAuthError();
+}
+function showAuthError(msg){
+  const el = document.getElementById('authError');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+function hideAuthError(){ document.getElementById('authError').classList.add('hidden'); }
+
+async function handleLogin(){
+  hideAuthError();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  if(!email || !password) return showAuthError('Enter your email and password.');
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = 'Logging in…';
+  try{
+    const res = await api.login(email, password);
+    onAuthed(res);
+  }catch(err){
+    showAuthError(err.message);
+  }finally{
+    btn.disabled = false; btn.textContent = 'Log in';
+  }
+}
+
+async function handleRegister(){
+  hideAuthError();
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  if(!name || !email || !password) return showAuthError('Fill in all fields.');
+  const btn = document.getElementById('registerBtn');
+  btn.disabled = true; btn.textContent = 'Creating account…';
+  try{
+    await api.register(name, email, password);
+    const res = await api.login(email, password);
+    onAuthed(res);
+  }catch(err){
+    showAuthError(err.message);
+  }finally{
+    btn.disabled = false; btn.textContent = 'Create account';
+  }
+}
+
+async function handleDemoLogin(){
+  hideAuthError();
+  try{
+    const res = await api.login('gaurav@knexus.com', 'student123');
+    onAuthed(res);
+  }catch(err){
+    showAuthError(`Demo login failed: ${err.message}. Make sure you've run node seed/seed.js.`);
+  }
+}
+
+function onAuthed(res){
+  state.token = pick(res, ['token']);
+  state.user = pick(res, ['user']) || null;
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('appScreen').classList.remove('hidden');
+  document.getElementById('whoName').textContent = pick(state.user, NAME_KEYS, pick(state.user, ['email'], 'Student'));
+  loadExams();
+}
+
+function logout(){
+  state.token = null; state.user = null;
+  state.exams = []; state.chaptersByExam = {}; state.topicsByChapter = {};
+  state.currentExam = state.currentChapter = state.currentTopic = null;
+  state.questions = []; state.answers = {}; state.lastResult = null;
+  document.getElementById('appScreen').classList.add('hidden');
+  document.getElementById('authScreen').classList.remove('hidden');
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPassword').value = '';
+}
+
+/* =========================================================================
+   NAV
+   ========================================================================= */
+function showView(view){
+  state.view = view;
+  document.getElementById('navCatalog').classList.toggle('active', view === 'catalog');
+  document.getElementById('navStats').classList.toggle('active', view === 'stats');
+  if(view === 'stats') renderStats();
+  else renderMain();
+}
+
+/* =========================================================================
+   CATALOG RAIL — exams → chapters → topics
+   ========================================================================= */
+async function loadExams(){
+  const rail = document.getElementById('drawerList');
+  rail.innerHTML = '<p class="rail-msg">Loading exams…</p>';
+  try{
+    const data = await api.exams();
+    state.exams = Array.isArray(data) ? data : pick(data, ['exams','data'], []);
+    renderDrawerList();
+  }catch(err){
+    rail.innerHTML = `<p class="rail-msg">${escapeHtml(err.message)}</p>`;
+  }
+  renderMain();
+}
+
+function renderDrawerList(){
+  const rail = document.getElementById('drawerList');
+  if(!state.exams.length){
+    rail.innerHTML = '<p class="rail-msg">No exams filed in the catalog yet.</p>';
+    return;
+  }
+  rail.innerHTML = state.exams.map((exam, i) => {
+    const examId = getId(exam);
+    const isOpen = state.openExamId === examId;
+    const chapters = state.chaptersByExam[examId];
+    return `
+      <div class="drawer ${isOpen ? 'open' : ''}">
+        <button class="drawer-tab" onclick="toggleExam('${examId}')">
+          <span class="idx">EX-${String(i+1).padStart(2,'0')}</span>
+          <span>${escapeHtml(pick(exam, NAME_KEYS, 'Untitled exam'))}</span>
+          <span class="chev">▸</span>
+        </button>
+        <div class="drawer-body">
+          ${isOpen ? renderChaptersHtml(examId, chapters) : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderChaptersHtml(examId, chapters){
+  if(chapters === undefined) return '<p class="rail-msg">Loading chapters…</p>';
+  if(!chapters || !chapters.length) return '<p class="rail-msg">No chapters filed under this exam.</p>';
+  return chapters.map((ch, i) => {
+    const chapterId = getId(ch);
+    const key = `${examId}:${chapterId}`;
+    const isOpen = state.openChapterKey === key;
+    const topics = state.topicsByChapter[key];
+    return `
+      <div class="chapter-row">
+        <button class="chapter-tab" onclick="toggleChapter('${examId}','${chapterId}')">
+          <span class="idx" style="color:var(--muted)">CH-${i+1}</span>
+          <span>${escapeHtml(pick(ch, NAME_KEYS, 'Untitled chapter'))}</span>
+        </button>
+        ${isOpen ? `<div class="topic-list">${renderTopicsHtml(examId, chapterId, topics)}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function renderTopicsHtml(examId, chapterId, topics){
+  if(topics === undefined) return '<p class="rail-msg">Loading topics…</p>';
+  if(!topics || !topics.length) return '<p class="rail-msg">No topics filed under this chapter.</p>';
+  return topics.map(t => {
+    const topicId = getId(t);
+    const selected = state.currentTopic && getId(state.currentTopic) === topicId;
+    return `<button class="topic-item ${selected ? 'selected' : ''}" onclick="selectTopic('${examId}','${chapterId}','${topicId}')">
+      ${escapeHtml(pick(t, NAME_KEYS, 'Untitled topic'))}
+    </button>`;
+  }).join('');
+}
+
+async function toggleExam(examId){
+  if(state.openExamId === examId){ state.openExamId = null; renderDrawerList(); return; }
+  state.openExamId = examId;
+  renderDrawerList();
+  if(!state.chaptersByExam[examId]){
+    try{
+      const data = await api.exam(examId);
+      const chapters = pick(data, ['chapters'], []);
+      state.chaptersByExam[examId] = chapters;
+      state.currentExam = pick(data, ['exam'], data);
+    }catch(err){
+      state.chaptersByExam[examId] = [];
+    }
+    renderDrawerList();
+  }
+}
+
+async function toggleChapter(examId, chapterId){
+  const key = `${examId}:${chapterId}`;
+  if(state.openChapterKey === key){ state.openChapterKey = null; renderDrawerList(); return; }
+  state.openChapterKey = key;
+  renderDrawerList();
+  if(!state.topicsByChapter[key]){
+    try{
+      const data = await api.chapter(examId, chapterId);
+      const topics = pick(data, ['topics'], []);
+      state.topicsByChapter[key] = topics;
+      state.currentChapter = pick(data, ['chapter'], data);
+    }catch(err){
+      state.topicsByChapter[key] = [];
+    }
+    renderDrawerList();
+  }
+}
+
+async function selectTopic(examId, chapterId, topicId){
+  const key = `${examId}:${chapterId}`;
+  const topics = state.topicsByChapter[key] || [];
+  state.currentTopic = topics.find(t => String(getId(t)) === String(topicId)) || { id: topicId };
+  state.currentExam = state.exams.find(e => String(getId(e)) === String(examId)) || state.currentExam;
+  state.currentChapter = (state.chaptersByExam[examId] || []).find(c => String(getId(c)) === String(chapterId)) || state.currentChapter;
+  state.answers = {};
+  state.lastResult = null;
+  renderDrawerList();
+  showView('catalog');
+
+  const main = document.getElementById('mainPanel');
+  main.innerHTML = `<div class="empty-state"><span class="glyph">···</span><h2>Pulling questions…</h2></div>`;
+  try{
+    state.questions = await api.questions({ exam_id: examId, chapter_id: chapterId, topic_id: topicId, limit: 20 });
+    if(!Array.isArray(state.questions)) state.questions = pick(state.questions, ['questions','data'], []);
+    renderQuiz();
+  }catch(err){
+    main.innerHTML = `<div class="empty-state"><span class="glyph">!</span><h2>Couldn't load questions</h2><p>${escapeHtml(err.message)}</p></div>`;
+  }
+}
+
+/* =========================================================================
+   MAIN PANEL — router
+   ========================================================================= */
+function renderMain(){
+  if(state.lastResult) return renderResults();
+  if(state.questions.length) return renderQuiz();
+  const main = document.getElementById('mainPanel');
+  main.innerHTML = `
+    <div class="empty-state">
+      <span class="glyph">▤</span>
+      <h2>Pick a topic to begin</h2>
+      <p>Open an exam drawer on the left, drill into a chapter, then choose a topic to pull its question card.</p>
+    </div>`;
+}
+
+/* -------- quiz (index card) -------- */
+function renderQuiz(){
+  const main = document.getElementById('mainPanel');
+  if(!state.questions.length){
+    main.innerHTML = `<div class="empty-state"><span class="glyph">▤</span><h2>No questions filed here yet</h2><p>Try another topic.</p></div>`;
+    return;
+  }
+  const examName = pick(state.currentExam, NAME_KEYS, 'Exam');
+  const topicName = pick(state.currentTopic, NAME_KEYS, 'Topic');
+  const answered = Object.keys(state.answers).length;
+
+  main.innerHTML = `
+    <div class="card-stage">
+      <div class="stage-head">
+        <h2>${escapeHtml(topicName)}</h2>
+        <span class="stage-meta">${escapeHtml(examName)} · ${answered}/${state.questions.length} answered</span>
+      </div>
+      ${state.questions.map((q, i) => renderQuestionCard(q, i)).join('')}
+      <div class="stage-actions">
+        <button class="btn btn-primary" style="width:auto" onclick="submitQuiz()">Submit answers</button>
+      </div>
+    </div>`;
+}
+
+function renderQuestionCard(q, index){
+  const qid = getId(q);
+  const text = pick(q, Q_TEXT_KEYS, 'Untitled question');
+  const difficulty = pick(q, DIFF_KEYS, null);
+  let options = pick(q, OPT_KEYS, []);
+  if(!Array.isArray(options)) options = [];
+  const selected = state.answers[qid];
+
+  const optsHtml = options.map((opt, oi) => {
+    const label = typeof opt === 'string' ? opt : pick(opt, ['text','option','label'], JSON.stringify(opt));
+    const isPicked = selected === oi;
+    return `
+      <label class="opt ${isPicked ? 'picked' : ''}" onclick="pickAnswer('${qid}', ${oi})">
+        <input type="radio" name="q_${qid}" ${isPicked ? 'checked' : ''}>
+        <span>${escapeHtml(label)}</span>
+      </label>`;
+  }).join('');
+
+  return `
+    <div class="index-card">
+      <div class="card-body">
+        <div class="card-topline">
+          <span>Q${String(index+1).padStart(2,'0')} / ${String(state.questions.length).padStart(2,'0')}</span>
+          ${difficulty ? `<span class="difficulty-pill ${String(difficulty).toLowerCase()}">${escapeHtml(difficulty)}</span>` : '<span></span>'}
+        </div>
+        <p class="q-text">${escapeHtml(text)}</p>
+        ${optsHtml || '<p style="color:#6b7580;font-size:.85rem;">No options provided for this question.</p>'}
+      </div>
+    </div>`;
+}
+
+function pickAnswer(qid, optionIndex){
+  state.answers[qid] = optionIndex;
+  renderQuiz();
+}
+
+async function submitQuiz(){
+  if(!Object.keys(state.answers).length){
+    alert('Pick at least one answer before submitting.');
+    return;
+  }
+  const payload = {
+    exam_id: getId(state.currentExam),
+    chapter_id: getId(state.currentChapter),
+    topic_id: getId(state.currentTopic),
+    answers: state.questions.map(q => ({
+      question_id: getId(q),
+      selected_option: state.answers[getId(q)] !== undefined ? state.answers[getId(q)] : null
+    }))
+  };
+  const main = document.getElementById('mainPanel');
+  main.innerHTML = `<div class="empty-state"><span class="glyph">···</span><h2>Grading…</h2></div>`;
+  try{
+    const res = await api.submit(payload);
+    state.lastResult = res;
+    renderResults();
+  }catch(err){
+    renderQuiz();
+    alert(`Couldn't submit: ${err.message}`);
+  }
+}
+
+/* -------- results -------- */
+function renderResults(){
+  const res = state.lastResult;
+  const main = document.getElementById('mainPanel');
+  const score = pick(res, ['score','correct','marks'], null);
+  const total = pick(res, ['total','out_of','max_score'], state.questions.length);
+  const pct = pick(res, ['percentage','percent'], (score !== null && total) ? Math.round((score/total)*100) : null);
+  let details = pick(res, ['results','solutions','details','answers'], []);
+  if(!Array.isArray(details)) details = [];
+
+  main.innerHTML = `
+    <div class="card-stage">
+      <div class="stage-head"><h2>Graded</h2>
+        <button class="btn btn-ghost btn-sm" style="width:auto" onclick="clearResults()">Back to catalog</button>
+      </div>
+      <div class="score-banner">
+        <div class="score-big">${score !== null ? `${score}/${total}` : '—'}</div>
+        <div class="score-label">${pct !== null ? `${pct}% correct` : 'Score received from server'}</div>
+      </div>
+      ${details.length ? details.map((d, i) => renderResultCard(d, i)).join('') : `<pre class="raw">${escapeHtml(JSON.stringify(res, null, 2))}</pre>`}
+    </div>`;
+}
+
+function renderResultCard(d, index){
+  const text = pick(d, Q_TEXT_KEYS, `Question ${index+1}`);
+  const isCorrect = pick(d, ['correct','is_correct'], null);
+  const explanation = pick(d, ['explanation','solution','reason'], null);
+  return `
+    <div class="index-card">
+      <div class="card-body">
+        <div class="card-topline">
+          <span>Q${String(index+1).padStart(2,'0')}</span>
+          ${isCorrect === null ? '' : `<span class="difficulty-pill ${isCorrect ? 'easy' : 'hard'}">${isCorrect ? 'Correct' : 'Incorrect'}</span>`}
+        </div>
+        <p class="q-text">${escapeHtml(text)}</p>
+        ${explanation ? `<div class="solution-box">${escapeHtml(explanation)}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function clearResults(){
+  state.lastResult = null;
+  state.questions = [];
+  state.answers = {};
+  renderMain();
+}
+
+/* =========================================================================
+   STATS VIEW
+   ========================================================================= */
+async function renderStats(){
+  const main = document.getElementById('mainPanel');
+  main.innerHTML = `<div class="empty-state"><span class="glyph">···</span><h2>Pulling your record…</h2></div>`;
+  try{
+    const [stats, attempts] = await Promise.all([api.stats(), api.attempts()]);
+    const avg = pick(stats, ['average','avg','average_score'], null);
+    const best = pick(stats, ['best','best_score','highest'], null);
+    const attemptCount = pick(stats, ['total_attempts','attempts_count'], Array.isArray(attempts) ? attempts.length : null);
+    const list = Array.isArray(attempts) ? attempts : pick(attempts, ['attempts','data'], []);
+
+    main.innerHTML = `
+      <div class="card-stage" style="max-width:760px;">
+        <div class="stage-head"><h2>My stats</h2></div>
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="v">${avg !== null ? avg : '—'}</div><div class="l">Average score</div></div>
+          <div class="stat-tile"><div class="v">${best !== null ? best : '—'}</div><div class="l">Best score</div></div>
+          <div class="stat-tile"><div class="v">${attemptCount !== null ? attemptCount : '—'}</div><div class="l">Attempts made</div></div>
+        </div>
+        <p class="rail-heading" style="margin-left:0;">Recent attempts</p>
+        ${list.length ? list.map(renderAttemptRow).join('') : '<p class="rail-msg">No attempts filed yet — take a quiz from the catalog.</p>'}
+      </div>`;
+  }catch(err){
+    main.innerHTML = `<div class="empty-state"><span class="glyph">!</span><h2>Couldn't load stats</h2><p>${escapeHtml(err.message)}</p></div>`;
+  }
+}
+
+function renderAttemptRow(a){
+  const label = pick(a, ['exam_name','topic_name','title'], `Attempt ${getId(a) ?? ''}`);
+  const score = pick(a, ['score','correct'], '—');
+  const total = pick(a, ['total','out_of'], '');
+  const date = pick(a, ['created_at','date','submitted_at'], '');
+  return `
+    <div class="record-row">
+      <span>${escapeHtml(label)}</span>
+      <span class="r-meta">${escapeHtml(String(score))}${total ? '/' + escapeHtml(String(total)) : ''} ${date ? '· ' + escapeHtml(new Date(date).toLocaleDateString()) : ''}</span>
+    </div>`;
+}
+</script>
+</body>
+</html>
