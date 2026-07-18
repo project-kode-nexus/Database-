@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'kode_nexus_secret_change_in_prod';
+const JWT_SECRET = process.env.JWT_SECRET || 'kode_nexus_dev_secret_change_in_prod';
 
 function auth(req, res, next) {
   const header = req.headers['authorization'];

@@ -1,0 +1,114 @@
+/* ==========================================================================
+   KODE NEXUS — DESIGN TOKENS
+   Graphite / Amber-Gold / Violet cybersecurity-SaaS system
+   ========================================================================== */
+
+:root {
+  /* ---- Surfaces (graphite scale) ---- */
+  --bg-void:        #08090c;
+  --bg-base:        #0a0b0f;
+  --bg-elevated:    #101218;
+  --bg-surface:     #15171e;
+  --bg-surface-2:   #1b1e27;
+  --bg-hairline:    rgba(255, 255, 255, 0.07);
+  --bg-hairline-2:  rgba(255, 255, 255, 0.12);
+
+  /* ---- Text ---- */
+  --text-primary:   #f4f5f7;
+  --text-secondary: #a7acb9;
+  --text-muted:     #6b7180;
+  --text-faint:     #454a58;
+
+  /* ---- Accent: Amber-Gold ---- */
+  --amber-100:      #fff4dc;
+  --amber-300:      #ffd873;
+  --amber-500:      #f5b942;
+  --amber-600:      #e0a230;
+  --amber-700:      #b87f1f;
+  --amber-glow:     rgba(245, 185, 66, 0.45);
+
+  /* ---- Accent: Violet ---- */
+  --violet-100:     #ece8ff;
+  --violet-300:     #b8a9ff;
+  --violet-500:     #8b7cf6;
+  --violet-600:     #7360e0;
+  --violet-700:     #5b47c2;
+  --violet-glow:    rgba(139, 124, 246, 0.45);
+
+  /* ---- Status ---- */
+  --success:        #3ddc84;
+  --success-glow:   rgba(61, 220, 132, 0.35);
+  --danger:         #ff5c72;
+  --danger-glow:    rgba(255, 92, 114, 0.35);
+  --info:           #4fc3f7;
+
+  /* ---- Gradients ---- */
+  --grad-brand:     linear-gradient(135deg, var(--amber-500) 0%, var(--violet-500) 100%);
+  --grad-brand-soft:linear-gradient(135deg, rgba(245,185,66,0.16) 0%, rgba(139,124,246,0.16) 100%);
+  --grad-text:      linear-gradient(90deg, var(--amber-300) 0%, var(--violet-300) 100%);
+  --grad-edge:      linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0));
+
+  /* ---- Typography ---- */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --fs-display-xl: clamp(2.75rem, 5.5vw, 5.5rem);
+  --fs-display-lg: clamp(2.25rem, 4vw, 3.75rem);
+  --fs-display-md: clamp(1.75rem, 2.6vw, 2.5rem);
+  --fs-display-sm: clamp(1.375rem, 1.8vw, 1.75rem);
+  --fs-body-lg:    1.125rem;
+  --fs-body:       1rem;
+  --fs-body-sm:    0.875rem;
+  --fs-caption:    0.75rem;
+  --fs-micro:      0.6875rem;
+
+  --lh-tight: 1.08;
+  --lh-snug:  1.25;
+  --lh-normal:1.55;
+
+  /* ---- Spacing scale (4px base) ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-20: 5rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+
+  /* ---- Radius ---- */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 999px;
+
+  /* ---- Shadow / elevation ---- */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.28);
+  --shadow-md: 0 8px 28px rgba(0,0,0,0.38);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+  --shadow-glow-amber: 0 0 0 1px rgba(245,185,66,0.25), 0 8px 32px rgba(245,185,66,0.18);
+  --shadow-glow-violet: 0 0 0 1px rgba(139,124,246,0.25), 0 8px 32px rgba(139,124,246,0.18);
+
+  /* ---- Motion ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 150ms;
+  --dur-base: 280ms;
+  --dur-slow: 520ms;
+
+  /* ---- Layout ---- */
+  --container-max: 1280px;
+  --header-h: 76px;
+  --sidebar-w: 264px;
+  --z-header: 100;
+  --z-modal: 500;
+  --z-toast: 600;
+}
