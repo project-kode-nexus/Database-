@@ -15,20 +15,20 @@ const FEATURES = [
   { icon: 'chart', title: 'Analytics that mean something', desc: 'Accuracy trends, subject breakdowns, and streaks that show exactly where to focus next.', span: false },
   { icon: 'bookmark', title: 'Bookmark & revisit', desc: 'Flag any question mid-session and build a personal revision queue automatically.', span: false },
   { icon: 'shield', title: 'Curated question bank', desc: 'Every question is reviewed for accuracy and paired with a real explanation, not an auto-generated guess.', span: false },
-  { icon: 'layers', title: 'Three tracks, one system', desc: 'Web Development, DSA and Python — structured the same way so switching subjects never breaks your rhythm.', span: false },
+  { icon: 'layers', title: 'Three subjects, one system', desc: 'Physics, Chemistry and Maths — structured the same way so switching subjects never breaks your rhythm.', span: false },
 ];
 
 const STEPS = [
-  { title: 'Pick a track', desc: 'Choose Web Dev, DSA or Python, then drill into the exact chapter you need.' },
+  { title: 'Pick a subject', desc: 'Choose Physics, Chemistry or Maths, then drill into the exact chapter you need.' },
   { title: 'Practice with feedback', desc: 'Answer at your own pace — every question explains itself the moment you commit.' },
   { title: 'Simulate the real thing', desc: 'Run a full timed mock test when you are ready to check readiness under pressure.' },
   { title: 'Track the climb', desc: 'Watch accuracy, streaks and weak spots surface automatically on your dashboard.' },
 ];
 
 const TESTIMONIALS = [
-  { name: 'Riya S.', role: 'DSA track, 340 questions', quote: 'The instant explanations are what did it for me — I stopped repeating the same mistakes because I actually understood them.' },
-  { name: 'Arjun K.', role: 'Web Dev track, 3-week streak', quote: 'Mock tests with a real clock made the actual exam feel like practice. That alone was worth switching to this.' },
-  { name: 'Meera P.', role: 'Python track', quote: "The dashboard telling me exactly which chapter was dragging my accuracy down saved me hours of guessing what to revise." },
+  { name: 'Riya S.', role: 'Physics track, 340 questions', quote: 'The instant explanations are what did it for me — I stopped repeating the same mistakes because I actually understood them.' },
+  { name: 'Arjun K.', role: 'Chemistry track, 3-week streak', quote: 'Mock tests with a real clock made the actual exam feel like practice. That alone was worth switching to this.' },
+  { name: 'Meera P.', role: 'Maths track', quote: "The dashboard telling me exactly which chapter was dragging my accuracy down saved me hours of guessing what to revise." },
 ];
 
 function subjectIconGradient(accent) {
@@ -64,10 +64,10 @@ function heroHTML() {
       <div class="hero-inner">
         <div class="hero-copy">
           <div class="hero-eyebrow">
-            <span class="badge badge-amber">${icon('sparkle', { size: 12 })}Built for the tech club</span>
+            <span class="badge badge-amber">${icon('sparkle', { size: 12 })}Built for JEE aspirants</span>
           </div>
-          <h1 class="hero-title">Master code<br/>like it's <span class="text-gradient">muscle memory.</span></h1>
-          <p class="hero-sub">Kode Nexus turns Web Dev, DSA and Python into a structured practice system — instant feedback, timed mock tests, and analytics that actually tell you what to fix next.</p>
+          <h1 class="hero-title">Master JEE prep<br/>like it's <span class="text-gradient">muscle memory.</span></h1>
+          <p class="hero-sub">Kode Nexus turns Physics, Chemistry and Maths into a structured practice system — instant feedback, timed mock tests, and analytics that actually tell you what to fix next.</p>
           <div class="hero-cta-row">
             <a href="#/signup" class="btn btn-primary btn-lg">Start practicing free ${icon('arrowRight', { size: 16 })}</a>
             <a href="#how-it-works" class="btn btn-secondary btn-lg">See how it works</a>
@@ -75,7 +75,7 @@ function heroHTML() {
           <div class="hero-stats">
             <div><div class="hero-stat-num text-gradient">${totalQuestionCount}+</div><div class="hero-stat-label">Practice questions</div></div>
             <div><div class="hero-stat-num text-gradient">${totalTopicCount}</div><div class="hero-stat-label">Focused topics</div></div>
-            <div><div class="hero-stat-num text-gradient">3</div><div class="hero-stat-label">Full tracks</div></div>
+            <div><div class="hero-stat-num text-gradient">3</div><div class="hero-stat-label">Full subjects</div></div>
           </div>
         </div>
         <div class="hero-visual">
@@ -90,7 +90,7 @@ function heroHTML() {
 }
 
 function marqueeHTML() {
-  const items = ['HTML5', 'CSS3', 'JavaScript', 'React', 'Arrays', 'Trees', 'Graphs', 'Dynamic Programming', 'Python', 'OOP', 'Big-O', 'Flexbox', 'Hooks', 'Sorting'];
+  const items = ['Kinematics', 'Projectiles', "Newton's Laws", 'Friction', 'Work & Energy', 'Bohr Model', 'Hybridisation', 'Mole Concept', 'Equilibrium', 'Sets', 'Quadratic Equations', 'Complex Numbers', 'Limits', 'Differentiation'];
   const doubled = [...items, ...items];
   return `
     <div class="marquee">
@@ -126,8 +126,8 @@ function subjectsHTML() {
     <section class="section section-tight" id="subjects">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">Three tracks</span>
-          <h2 class="section-title">Pick a lane. Or master all three.</h2>
+          <span class="section-kicker">Three subjects</span>
+          <h2 class="section-title">Pick one. Or master all three.</h2>
         </div>
         <div class="subject-grid">
           ${SUBJECTS.map(s => `
@@ -245,7 +245,7 @@ function footerHTML() {
         <div class="footer-grid">
           <div>
             <a href="#/" class="brand">${brandMarkSVG(28)}<span>Kode Nexus</span></a>
-            <p class="footer-brand-desc">A tech-club practice platform for Web Dev, DSA and Python — built to make mastery measurable.</p>
+            <p class="footer-brand-desc">A free practice platform for JEE Physics, Chemistry and Maths — built to make mastery measurable.</p>
           </div>
           <div>
             <div class="footer-col-title">Product</div>

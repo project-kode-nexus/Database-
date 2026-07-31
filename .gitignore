@@ -2,3 +2,19 @@ node_modules/
 .env
 db/quiz.db
 *.log
+
+# Ruflo local secrets and runtime data
+.env.local
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+
+# Local tool artifacts (ponytail/graphify/ruflo) - not shared with team
+.claude-flow/
+.claude/
+.swarm/
+CLAUDE.md
+graphify-out/
+ruvector.db
+backend/db/*.db
